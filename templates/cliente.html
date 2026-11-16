@@ -1,0 +1,18 @@
+{% extends "base.html" %} {% block titulo %}Sebo - Quero um livro{% endblock %}
+{% block conteudo %}
+<h1>Procure um livro</h1>
+<p class="apoio">
+  Informe o título e o seu e-mail. Se o livro estiver na loja, avisamos por
+  e-mail para você vir buscá-lo. Se não estiver, avisamos quando chegar.
+</p>
+
+<form method="post" action="{{ url_for('cliente') }}">
+  <label for="titulo">Título do livro</label>
+  <input id="titulo" name="titulo" required />
+
+  <label for="email">Seu e-mail</label>
+  <input id="email" name="email" type="email" required />
+
+  <button type="submit">Solicitar livro</button>
+</form>
+{% endblock %}

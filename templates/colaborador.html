@@ -1,0 +1,75 @@
+{% extends "base.html" %} {% block titulo %}Sebo - Colaborador{% endblock %} {%
+block conteudo %}
+<h1>Área do colaborador</h1>
+<p class="apoio">
+  Cadastre livros que chegaram, registre vendas e consulte o estoque.
+</p>
+
+<h2>Cadastrar ou repor livro</h2>
+<form method="post" action="{{ url_for('cadastrar') }}">
+  <label for="c-titulo">Título</label>
+  <input id="c-titulo" name="titulo" list="livros" required />
+
+  <div class="linha2">
+    <div>
+      <label for="c-autor">Autor</label>
+      <input id="c-autor" name="autor" required />
+    </div>
+    <div>
+      <label for="c-ano">Ano</label>
+      <input id="c-ano" name="ano" type="number" />
+    </div>
+  </div>
+
+  <label for="c-qtd">Estoque que chegou</label>
+  <input
+    id="c-qtd"
+    name="estoque"
+    type="number"
+    min="1"
+    value="1"
+    required
+  />
+
+  <button type="submit">Cadastrar livro</button>
+</form>
+
+<h2>Registrar venda</h2>
+<form method="post" action="{{ url_for('vender') }}">
+  <label for="v-titulo">Título</label>
+  <input id="v-titulo" name="titulo" list="livros" required />
+
+  <label for="v-email">E-mail do cliente</label>
+  <input id="v-email" name="email" type="email" />
+
+  <button type="submit">Registrar venda</button>
+</form>
+
+<h2>Estoque</h2>
+{% if livros %}
+<table>
+  <tr>
+    <th>Título</th>
+    <th>Autor</th>
+    <th class="num">Ano</th>
+    <th class="num">Estoque</th>
+  </tr>
+  {% for l in livros %}
+  <tr>
+    <td>{{ l.nome }}</td>
+    <td>{{ l.autor }}</td>
+    <td class="num">{{ l.ano if l.ano else '-' }}</td>
+    <td class="num">{{ l.estoque }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<datalist id="livros">
+  {% for l in livros %}
+  <option value="{{ l.nome }}">{% endfor %}</option>
+</datalist>
+{% else %}
+<p class="vazio">
+  Nenhum livro cadastrado ainda. Use o formulário acima para cadastrar o
+  primeiro.
+</p>
+{% endif %} {% endblock %}

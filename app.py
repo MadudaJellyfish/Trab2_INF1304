@@ -6,10 +6,10 @@ app = Flask(__name__)
 app.secret_key = "sebo-2026" 
 
 # URLs das Function URLs das Lambdas
-URL_SOLICITAR = "COLE_AQUI_A_URL_DA_solicitarLivro"
-URL_CADASTRAR = "COLE_AQUI_A_URL_DA_cadastrarLivro"
-URL_VENDA = "COLE_AQUI_A_URL_DA_registrarVenda"
-URL_ESTOQUE = "COLE_AQUI_A_URL_DA_listarEstoque"
+URL_SOLICITAR = "https://oqgibsvqe2s5qw6mea6sbtafr40wechd.lambda-url.us-east-1.on.aws/"
+URL_CADASTRAR = "https://t5sis6s4lq4mbahkogsars6cqy0lqcdp.lambda-url.us-east-1.on.aws/"
+URL_VENDA = "https://2blld3wrtwigywyzifabpazvtm0ihomt.lambda-url.us-east-1.on.aws/"
+URL_ESTOQUE = "https://crjxafgdnrdzm2csobzdbq4qpa0vfudy.lambda-url.us-east-1.on.aws/"
 
 
 # ---------------------------------------------------------------- Lambdas
